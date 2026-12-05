@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Data Mining reading room and study modules.">
+<title>One Last Time — Data Mining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --surface: rgba(17, 17, 17, 0.82);
+  --surface-hover: rgba(24, 24, 24, 0.9);
+  --border: #262626;
+  --border-strong: #404040;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --dim: #737373;
+  --white: #ffffff;
+  --black: #0a0a0a;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --nothing-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --nothing-dot: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* iOS 3D Glass tokens */
+  --ios-glass-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 48%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  --ios-glass-hover-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 52%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  --ios-glass-border: rgba(255, 255, 255, 0.18);
+  --ios-glass-border-hover: rgba(255, 255, 255, 0.34);
+  --ios-glass-shadow:
+    0 18px 38px -14px rgba(0, 0, 0, 0.78),
+    0 4px 12px -4px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+  --ios-glass-shadow-hover:
+    0 28px 54px -16px rgba(0, 0, 0, 0.88),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#gravityField {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 40px 0 48px;
+}
+
+/* Header */
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.meta {
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 8px;
+}
+
+/* Nothing-inspired condensed display + looped glitch title */
+.glitch-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--nothing-display);
+  font-size: clamp(30px, 4.6vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  line-height: 1.02;
+  color: var(--white);
+  animation: nothing-skew-loop 4.2s steps(1, end) infinite;
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+
+.glitch-title::before {
+  color: var(--white);
+  text-shadow: -2px 0 rgba(255, 255, 255, 0.85);
+  clip-path: inset(0 0 62% 0);
+  animation: nothing-glitch-top 4.2s infinite;
+}
+
+.glitch-title::after {
+  color: var(--muted);
+  text-shadow: 2px 0 rgba(255, 255, 255, 0.65);
+  clip-path: inset(58% 0 0 0);
+  animation: nothing-glitch-bottom 4.2s infinite;
+}
+
+@keyframes nothing-skew-loop {
+  0%, 76%, 100% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  77% {
+    transform: translate(-2px, 0) skewX(-6deg);
+  }
+  78% {
+    transform: translate(2px, 0) skewX(5deg);
+  }
+  79% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+  88% {
+    transform: translate(1.5px, 0) skewX(4deg);
+  }
+  89% {
+    transform: translate(-1.5px, 0) skewX(-4deg);
+  }
+  90% {
+    transform: translate(0, 0) skewX(0deg);
+  }
+}
+
+@keyframes nothing-glitch-top {
+  0%, 75%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  76%, 79% {
+    transform: translate(-4px, -1px);
+    clip-path: inset(8% 0 64% 0);
+    opacity: 0.9;
+  }
+  80%, 87% {
+    opacity: 0;
+  }
+  88%, 90% {
+    transform: translate(3px, -1px);
+    clip-path: inset(18% 0 52% 0);
+    opacity: 0.85;
+  }
+}
+
+@keyframes nothing-glitch-bottom {
+  0%, 75%, 100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  77%, 79% {
+    transform: translate(4px, 1px);
+    clip-path: inset(56% 0 12% 0);
+    opacity: 0.85;
+  }
+  80%, 87% {
+    opacity: 0;
+  }
+  88%, 90% {
+    transform: translate(-4px, 1px);
+    clip-path: inset(64% 0 6% 0);
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch-title,
+  .glitch-title::before,
+  .glitch-title::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.count {
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Ad slots */
+.ad-wrap {
+  margin-bottom: 28px;
+}
+
+.ad-tag {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.ad-box {
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--dim);
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* iOS 3D Glass Module Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  perspective: 1200px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid var(--ios-glass-border);
+  background: var(--ios-glass-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  box-shadow: var(--ios-glass-shadow);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 192px;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top specular sheen across glass slab */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 28%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Cursor-tracked iOS specular highlight */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    340px circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgba(255, 255, 255, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 0;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  border-color: var(--ios-glass-border-hover);
+  background: var(--ios-glass-hover-bg);
+  box-shadow: var(--ios-glass-shadow-hover);
+  transform:
+    translateY(-5px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+}
+
+.card:hover::after {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transform: translateZ(10px);
+}
+
+.card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 16px 0 6px;
+  color: var(--white);
+  transform: translateZ(18px);
+}
+
+.card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+  transform: translateZ(12px);
+}
+
+.open-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--black);
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 8px 20px -6px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateZ(22px);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.open-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.soon-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--dim);
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateZ(14px);
+  cursor: not-allowed;
+}
+
+/* 5s Ad Gate Popup Dialog */
+.ad-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ad-modal-backdrop.open {
+  display: flex;
+}
+
+.ad-dialog {
+  width: min(520px, 100%);
+  border-radius: 22px;
+  border: 1px solid var(--ios-glass-border);
+  background: rgba(16, 16, 18, 0.9);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--ios-glass-shadow);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.ad-dialog-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-timer-pill {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  padding: 4px 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-dialog h3 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.ad-dialog p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.ad-viewer-stage {
+  border-radius: 16px;
+  border: 1px dashed var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+}
+
+.ad-viewer-label {
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.ad-viewer-slot {
+  font-family: var(--nothing-dot);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ad-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.ad-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--white);
+  transition: width 0.2s linear;
+}
+
+.ad-dialog-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.cancel-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.cancel-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--white);
+}
+
+.continue-btn {
+  border-radius: 999px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.continue-btn:not(:disabled):hover {
+  background: transparent;
+  color: var(--white);
+}
+
+/* Reader */
+.reader {
+  display: none;
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+.reader.open {
+  display: block;
+}
+
+.reader-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reader-bar h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn {
+  border-radius: 999px;
+  border: 1px solid var(--ios-glass-border);
+  background: var(--ios-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: var(--text);
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--ios-glass-border-hover);
+  background: var(--ios-glass-hover-bg);
+}
+
+.zoom-val {
+  font-family: var(--nothing-dot);
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.reader-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+
+.frame-wrap {
+  border-radius: 20px;
+  border: 1px solid var(--ios-glass-border);
+  background: #171717;
+  box-shadow: var(--ios-glass-shadow);
+  overflow: hidden;
+  min-height: 700px;
+}
+
+.frame-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 0;
+  background: #ffffff;
+}
+
+.side {
+  display: grid;
+  gap: 16px;
+}
+
+.side-ad {
+  min-height: 250px;
+}
+
+.panel {
+  border-radius: 20px;
+  border: 1px solid var(--ios-glass-border);
+  background: var(--ios-glass-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--ios-glass-shadow);
+  padding: 18px;
+}
+
+.panel h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.panel p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Footer */
+footer {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+footer strong {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.reader:fullscreen {
+  background: var(--bg);
+  padding: 20px;
+  overflow: auto;
+}
+
+.reader:fullscreen .frame-wrap {
+  min-height: calc(100vh - 120px);
+}
+
+.reader:fullscreen .frame-wrap iframe {
+  height: calc(100vh - 120px);
+}
+
+@media (max-width: 780px) {
+  .reader-layout {
+    grid-template-columns: 1fr;
+  }
+  .side {
+    grid-template-columns: 1fr 1fr;
+  }
+  .side-ad {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap {
+    width: calc(100% - 28px);
+    padding: 28px 0 36px;
+  }
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .reader-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .side {
+    grid-template-columns: 1fr;
+  }
+  .frame-wrap,
+  .frame-wrap iframe {
+    min-height: 540px;
+    height: 540px;
+  }
+  .ad-dialog-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  footer {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+<body>
+<canvas id="gravityField" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="meta">Data Mining / Study Library</div>
+      <h1 class="glitch-title" data-text="One Last Time">One Last Time</h1>
+      <p class="sub">Select a module to open the document viewer.</p>
+    </div>
+    <div class="count">2 Modules Ready · 2 Soon</div>
+  </header>
+
+  <main>
+    <div class="ad-wrap">
+      <div class="ad-tag">Advertisement</div>
+      <div class="ad-box">Top Banner Advertisement</div>
+    </div>
+
+    <section class="grid" aria-label="Data Mining modules">
+      <article class="card">
+        <div class="card-top">
+          <span>Module 01</span>
+          <span>PDF</span>
+        </div>
+        <h2>Data Mining — Module 1</h2>
+        <p>Study notes · Coming soon</p>
+        <button class="soon-btn" type="button" disabled aria-disabled="true">Coming Soon</button>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span>Module 02</span>
+          <span>PDF</span>
+        </div>
+        <h2>Data Mining — Module 2</h2>
+        <p>Study notes · Embedded reader</p>
+        <button class="open-btn" type="button" onclick="openPDF('m2')">Open Module</button>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span>Module 03</span>
+          <span>PDF</span>
+        </div>
+        <h2>Data Mining — Module 3</h2>
+        <p>Study notes · Embedded reader</p>
+        <button class="open-btn" type="button" onclick="openPDF('m3')">Open Module</button>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span>Module 04</span>
+          <span>PDF</span>
+        </div>
+        <h2>Data Mining — Module 4</h2>
+        <p>Study notes · Coming soon</p>
+        <button class="soon-btn" type="button" disabled aria-disabled="true">Coming Soon</button>
+      </article>
+    </section>
+
+    <section class="reader" id="reader">
+      <div class="reader-bar">
+        <h2 id="docTitle">Data Mining — Module 3</h2>
+        <div class="tools">
+          <button class="btn" type="button" onclick="zoomBy(-10)">−</button>
+          <span class="zoom-val" id="zoomText">100%</span>
+          <button class="btn" type="button" onclick="zoomBy(10)">+</button>
+          <button class="btn" type="button" onclick="resetZoom()">Reset</button>
+          <button class="btn" type="button" onclick="fullScreen()">Fullscreen</button>
+          <button class="btn" type="button" onclick="closeReader()">Close</button>
+        </div>
+      </div>
+
+      <div class="reader-layout">
+        <div class="frame-wrap">
+          <iframe id="pdfFrame" title="PDF reading area"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
+            referrerpolicy="no-referrer"
+            src="https://drive.google.com/file/d/1o0f20-ByRW06q71wUmhh7jha396LjF3e/preview">
+          </iframe>
+        </div>
+
+        <aside class="side">
+          <div class="panel">
+            <h3>Reader</h3>
+            <p>Use zoom and fullscreen controls above for comfortable reading.</p>
+          </div>
+          <div class="ad-wrap" style="margin-bottom:0">
+            <div class="ad-tag">Advertisement</div>
+            <div class="ad-box side-ad">Sidebar Ad · 300 × 250</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ad-wrap" style="margin-top:24px;margin-bottom:0">
+        <div class="ad-tag">Advertisement</div>
+        <div class="ad-box">Bottom Banner Advertisement</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> One Last Time</span>
+    <span>Built by <strong>Gokul</strong></span>
+  </footer>
+</div>
+
+<!-- 5-Second Ad Viewer Modal -->
+<div class="ad-modal-backdrop" id="adModal" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+  <div class="ad-dialog">
+    <div class="ad-dialog-top">
+      <span>Sponsor Viewer</span>
+      <span class="ad-timer-pill" id="adTimerBadge">5s</span>
+    </div>
+
+    <div>
+      <h3 id="adModalTitle">Preparing PDF Reader</h3>
+      <p id="adModalSub">Please view the sponsor slot for 5 seconds to unlock the document.</p>
+    </div>
+
+    <div class="ad-viewer-stage">
+      <div class="ad-viewer-label">Advertisement</div>
+      <div class="ad-viewer-slot">5s Pop-Up Ad Viewer Slot</div>
+    </div>
+
+    <div class="ad-progress-track" aria-hidden="true">
+      <div class="ad-progress-fill" id="adProgressFill"></div>
+    </div>
+
+    <div class="ad-dialog-actions">
+      <button class="cancel-btn" type="button" onclick="cancelAdGate()">Cancel</button>
+      <button class="continue-btn" id="adContinueBtn" type="button" onclick="unlockSelectedPDF()" disabled>Wait 5s</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const pdfs = {
+  m3: {
+    title: "Data Mining — Module 3",
+    url: "https://drive.google.com/file/d/1o0f20-ByRW06q71wUmhh7jha396LjF3e/preview"
+  },
+  m2: {
+    title: "Data Mining — Module 2",
+    url: "https://drive.google.com/file/d/1E04fQRTADujPfEQnj3rE1YoZdOH9X1OG/preview"
+  }
+};
+
+const AD_SECONDS = 5;
+const reader = document.getElementById("reader");
+const frame = document.getElementById("pdfFrame");
+const adModal = document.getElementById("adModal");
+const adTimerBadge = document.getElementById("adTimerBadge");
+const adModalTitle = document.getElementById("adModalTitle");
+const adModalSub = document.getElementById("adModalSub");
+const adProgressFill = document.getElementById("adProgressFill");
+const adContinueBtn = document.getElementById("adContinueBtn");
+
+let zoom = 100;
+let pendingDocKey = null;
+let adInterval = null;
+let remainingSeconds = AD_SECONDS;
+
+function clearAdTimer() {
+  if (adInterval !== null) {
+    clearInterval(adInterval);
+    adInterval = null;
+  }
+}
+
+function updateAdCountdownUI() {
+  const elapsed = AD_SECONDS - remainingSeconds;
+  const pct = Math.min(100, Math.max(0, (elapsed / AD_SECONDS) * 100));
+  adProgressFill.style.width = pct + "%";
+
+  if (remainingSeconds > 0) {
+    adTimerBadge.textContent = remainingSeconds + "s";
+    adContinueBtn.disabled = true;
+    adContinueBtn.textContent = "Wait " + remainingSeconds + "s";
+  } else {
+    adTimerBadge.textContent = "0s";
+    adContinueBtn.disabled = false;
+    adContinueBtn.textContent = "Open PDF";
+  }
+}
+
+function openPDF(key) {
+  const doc = pdfs[key];
+  if (!doc) return;
+
+  pendingDocKey = key;
+  remainingSeconds = AD_SECONDS;
+  adModalTitle.textContent = doc.title;
+  adModalSub.textContent = "Ad viewer active — PDF unlocks in 5 seconds.";
+  updateAdCountdownUI();
+  adModal.classList.add("open");
+
+  clearAdTimer();
+  adInterval = setInterval(() => {
+    remainingSeconds -= 1;
+    updateAdCountdownUI();
+    if (remainingSeconds <= 0) {
+      clearAdTimer();
+    }
+  }, 1000);
+}
+
+function cancelAdGate() {
+  clearAdTimer();
+  pendingDocKey = null;
+  adModal.classList.remove("open");
+}
+
+function unlockSelectedPDF() {
+  if (remainingSeconds > 0 || !pendingDocKey) return;
+  const doc = pdfs[pendingDocKey];
+  clearAdTimer();
+  adModal.classList.remove("open");
+  pendingDocKey = null;
+
+  document.getElementById("docTitle").textContent = doc.title;
+  frame.src = doc.url;
+  resetZoom();
+  reader.classList.add("open");
+  reader.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function zoomBy(amount) {
+  zoom = Math.max(70, Math.min(150, zoom + amount));
+  document.getElementById("zoomText").textContent = zoom + "%";
+  frame.style.transform = "scale(" + (zoom / 100) + ")";
+  frame.style.transformOrigin = "top left";
+  frame.style.width = (10000 / zoom) + "%";
+  frame.style.height = (70000 / zoom) + "%";
+}
+
+function resetZoom() {
+  zoom = 100;
+  frame.style.transform = "none";
+  frame.style.width = "100%";
+  frame.style.height = "700px";
+  document.getElementById("zoomText").textContent = "100%";
+}
+
+async function fullScreen() {
+  try {
+    if (!document.fullscreenElement) await reader.requestFullscreen();
+    else await document.exitFullscreen();
+  } catch (e) {
+    alert("Fullscreen is not supported in this browser.");
+  }
+}
+
+function closeReader() {
+  reader.classList.remove("open");
+  document.querySelector(".grid").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* iOS 3D glass tilt + cursor glare on module cards */
+(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cards = document.querySelectorAll(".grid .card");
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const nx = (x / rect.width) - 0.5;
+      const ny = (y / rect.height) - 0.5;
+
+      card.style.setProperty("--glare-x", `${x}px`);
+      card.style.setProperty("--glare-y", `${y}px`);
+      card.style.setProperty("--tilt-x", `${(-ny * 7).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(nx * 8).toFixed(2)}deg`);
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.setProperty("--glare-x", "50%");
+      card.style.setProperty("--glare-y", "0%");
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+})();
+
+/* Deterministic infinite looped orbital gravitational field */
+(() => {
+  const canvas = document.getElementById("gravityField");
+  const ctx = canvas.getContext("2d");
+  if (!canvas || !ctx) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0;
+  let height = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  const COUNT = 135;
+  const LOOP_DURATION = 18000;
+
+  const particles = Array.from({ length: COUNT }, (_, i) => {
+    const centerMode = i % 3;
+    const baseR = 70 + (i / COUNT) * 440;
+    const ecc = 0.12 + ((i * 17) % 35) / 100;
+    const speedMultiplier = (i % 2 === 0 ? 1 : -1) * (1 + ((i * 7) % 3));
+    const phaseOffset = ((i * 137.508) % 360) * (Math.PI / 180);
+    const tilt = ((i * 29) % 360) * (Math.PI / 180);
+    const size = 0.8 + ((i * 11) % 18) / 10;
+    const baseAlpha = 0.14 + ((i * 19) % 45) / 100;
+
+    return {
+      centerMode,
+      baseR,
+      ecc,
+      speedMultiplier,
+      phaseOffset,
+      tilt,
+      size,
+      baseAlpha
+    };
+  });
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function render(now) {
+    ctx.clearRect(0, 0, width, height);
+
+    const t = (now % LOOP_DURATION) / LOOP_DURATION;
+    const tau = Math.PI * 2;
+    const loopAngle = t * tau;
+
+    const c1x = width * 0.38 + Math.cos(loopAngle) * (width * 0.11);
+    const c1y = height * 0.44 + Math.sin(loopAngle) * (height * 0.08);
+
+    const c2x = width * 0.65 + Math.cos(loopAngle * 2) * (width * 0.09);
+    const c2y = height * 0.52 + Math.sin(loopAngle * 2) * (height * 0.09);
+
+    const bx = (c1x + c2x) * 0.5;
+    const by = (c1y + c2y) * 0.5;
+
+    for (let i = 0; i < COUNT; i++) {
+      const p = particles[i];
+
+      let cx = c1x;
+      let cy = c1y;
+      if (p.centerMode === 1) {
+        cx = c2x;
+        cy = c2y;
+      } else if (p.centerMode === 2) {
+        cx = bx;
+        cy = by;
+      }
+
+      const theta = loopAngle * p.speedMultiplier + p.phaseOffset;
+      const rx = p.baseR * (1 + p.ecc);
+      const ry = p.baseR * (1 - p.ecc);
+
+      const ox = Math.cos(theta) * rx;
+      const oy = Math.sin(theta) * ry;
+
+      const cosT = Math.cos(p.tilt);
+      const sinT = Math.sin(p.tilt);
+      const px = cx + (ox * cosT - oy * sinT);
+      const py = cy + (ox * sinT + oy * cosT);
+
+      const pulse = 0.75 + 0.25 * Math.sin(theta);
+      const alpha = p.baseAlpha * pulse;
+
+      ctx.beginPath();
+      ctx.arc(px, py, p.size, 0, tau);
+      ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+      ctx.fill();
+    }
+
+    if (!prefersReduced) {
+      requestAnimationFrame(render);
+    }
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
